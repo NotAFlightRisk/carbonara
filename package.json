@@ -28,7 +28,7 @@
     "@fontsource-variable/archivo": "^5.3.0",
     "@sentry/browser": "^11.14.0",
     "@sentry/vite-plugin": "^11.14.0",
-    "@sveltejs/adapter-cloudflare": "^8.0.3",
+    "@sveltejs/adapter-cloudflare": "^9.0.0",
     "@sveltejs/adapter-node": "^6.0.4",
     "@sveltejs/kit": "^3.3.1",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
