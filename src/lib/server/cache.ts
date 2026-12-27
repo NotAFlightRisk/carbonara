@@ -54,6 +54,8 @@ function refresh<T>(key: string, load: () => Promise<T>): Promise<T> {
       })
       .finally(() => loading.delete(key));
     loading.set(key, pending);
+    // others can be waiting on this, so it carries on if whoever started it leaves
+    waitUntil(pending.catch(() => {}));
   }
   return loading.get(key) as Promise<T>;
 }
