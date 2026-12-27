@@ -46,7 +46,9 @@
       ? FUELS.flatMap((fuel) => Array.from({ length: counts[fuel] }, (_, n) => ({ fuel, n })))
       : []
   );
-  const listed = $derived(mix ? FUELS.filter((fuel) => mix[fuel] >= 0.5) : []);
+  const listed = $derived(counts ? FUELS.filter((fuel) => counts[fuel]) : []);
+  const lit = $derived(focus && listed.includes(focus) ? focus : null);
+  const share = (fuel: Fuel) => (shown![fuel] < 0.5 ? '<1%' : `${Math.round(shown![fuel])}%`);
   const lowCarbon = $derived(
     mix ? Math.round(LOW_CARBON.reduce((sum, fuel) => sum + mix[fuel], 0)) : 0
   );
@@ -90,13 +92,13 @@
       class="waffle"
       role="img"
       aria-label="{listed
-        .map((fuel) => `${FUEL_NAMES[fuel]} ${Math.round(shown![fuel])}%`)
+        .map((fuel) => `${FUEL_NAMES[fuel]} ${share(fuel)}`)
         .join(', ')} of the {view}"
     >
       {#each cells as cell (`${cell.fuel}-${cell.n}`)}
         <span
           class="square"
-          class:dim={focus && focus !== cell.fuel}
+          class:dim={lit && lit !== cell.fuel}
           style:background={fuelColour(cell.fuel)}
           animate:flip={{ duration }}
           transition:scale={{ duration, start: 0.2 }}
@@ -109,7 +111,7 @@
         <li>
           <button
             type="button"
-            class:dim={focus && focus !== fuel}
+            class:dim={lit && lit !== fuel}
             onpointerenter={() => (focus = fuel)}
             onpointerleave={() => (focus = null)}
             onfocus={() => (focus = fuel)}
@@ -117,7 +119,7 @@
           >
             <span class="key" style:background={fuelColour(fuel)}></span>
             <span class="name">{FUEL_NAMES[fuel]}</span>
-            <span class="share">{Math.round(shown![fuel])}%</span>
+            <span class="share">{share(fuel)}</span>
           </button>
         </li>
       {/each}
